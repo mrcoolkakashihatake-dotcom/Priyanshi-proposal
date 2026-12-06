@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question for Priyanshi</title>
+<style>
+  :root { --rose:#e85d75; --deep:#6b2444; --cream:#fff8f5; --ink:#432b38; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+    background: radial-gradient(circle at top left,#ffe2e9 0,transparent 40%),
+                radial-gradient(circle at bottom right,#f6d9ef 0,transparent 40%),#fff8f5;
+    overflow-x:hidden;
+  }
+  .card {
+    width:min(100%,560px); position:relative; text-align:center; padding:clamp(28px,7vw,52px);
+    border:1px solid rgba(232,93,117,.24); border-radius:28px;
+    background:rgba(255,255,255,.84); box-shadow:0 24px 70px rgba(107,36,68,.13);
+    backdrop-filter:blur(8px);
+  }
+  .eyebrow { font:600 12px/1.4 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--rose); }
+  .heart { font-size:42px; margin:18px 0 10px; animation:float 3s ease-in-out infinite; }
+  h1 { font-size:clamp(34px,8vw,54px); line-height:1.06; margin:10px 0 18px; color:var(--deep); font-weight:normal; }
+  p { font:17px/1.7 system-ui,sans-serif; margin:0 auto 22px; max-width:420px; color:#715360; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  button {
+    border:0; border-radius:999px; padding:14px 24px; cursor:pointer;
+    font:600 15px system-ui,sans-serif; transition:transform .18s, box-shadow .18s;
+  }
+  button:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(107,36,68,.16); }
+  .yes { color:white; background:linear-gradient(135deg,#e85d75,#c43b68); }
+  .no { color:var(--deep); background:#f8eaf0; }
+  #answer { display:none; margin-top:24px; padding:18px; border-radius:18px; background:#fff0f4; color:var(--deep); font:16px/1.6 system-ui,sans-serif; }
+  .tiny { margin-top:28px; font:12px/1.5 system-ui,sans-serif; color:#a18491; }
+  .sparkle { position:absolute; color:#f0a2b5; font-size:18px; opacity:.7; }
+  .s1 { top:20px; left:24px; } .s2 { right:24px; bottom:22px; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
+    <div class="eyebrow">A little message for you</div>
+    <div class="heart" aria-hidden="true">♡</div>
+    <h1>Priyanshi,<br>you make ordinary<br>days feel special.</h1>
+    <p>
+      I really enjoy talking with you and getting to know you.
+      So I wanted to ask you something, honestly and with no pressure…
+    </p>
+    <p><strong>Would you like to go on a date with me?</strong></p>
+    <div class="buttons">
+      <button class="yes" onclick="showAnswer(true)">Yes, I'd love to 💗</button>
+      <button class="no" onclick="showAnswer(false)">I'd rather not</button>
+    </div>
+    <div id="answer" role="status" aria-live="polite"></div>
+    <div class="tiny">Whatever your answer is, I’ll respect it. — From someone who thinks you’re wonderful</div>
+  </main>
+<script>
+  function showAnswer(yes) {
+    const box = document.getElementById('answer');
+    box.style.display = 'block';
+    box.textContent = yes
+      ? "That just made my day! 😊 Let's choose a day and plan something simple together."
+      : "Thank you for being honest with me. No worries at all, and I’ll respect your answer.";
+  }
+</script>
+</body>
+</html>
